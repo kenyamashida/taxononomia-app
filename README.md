@@ -1,4 +1,4 @@
-# Taxonomia Aberta
+# taxononomia-app
 
 Uma plataforma colaborativa para propor, revisar e documentar decisões taxonômicas, começando pela zoologia. Especialistas submetem propostas como em um fluxo de pull request; evidências científicas e regras nomenclaturais ficam vinculadas à decisão, e votos ponderados ajudam a determinar o consenso.
 
