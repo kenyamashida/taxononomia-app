@@ -26,6 +26,10 @@
 | FR-08 | Consultar autoria, timestamps e histórico de mudança em propostas e registros de decisão. |
 | FR-09 | Permitir que usuário conteste credenciais, peso atribuído, conflito de interesse ou correspondência taxonômica. |
 | FR-10 | Importar dados em lotes observáveis, repetíveis e retomáveis, isolando falhas por conjunto/job. |
+| FR-11 | Oferecer identificadores persistentes e exportações/API que preservem versões e proveniência, usando Darwin Core para ocorrências e mapeamentos TCS para conceitos e nomes quando aplicável. |
+| FR-12 | Exibir qualidade e confiança das correspondências automatizadas, guardar o valor original e encaminhar ambiguidades para revisão em vez de escolher silenciosamente uma classificação. |
+| FR-13 | Permitir declaração de conflitos de interesse, recusa/impugnação de participação e recurso com histórico de resolução. |
+| FR-14 | Respeitar restrições de localização sensível e termos por conjunto em telas, downloads e API pública. |
 
 ## Regras de domínio e invariantes
 
@@ -39,6 +43,11 @@
 8. **Extensibilidade:** modelar o código/autoridade nomenclatural associado ao nome para permitir outros códigos sem tratá-los como regras do ICZN.
 9. **Proveniência:** um registro importado sempre mantém fonte, dataset, ID de origem, licença, timestamp e método/versão de ingestão.
 10. **Direitos de dados:** não exibir/publicar um registro se os direitos e atribuição necessários não puderem ser determinados e cumpridos.
+11. **Padrões sem acoplamento:** usar TCS e Darwin Core como contratos de interoperabilidade; o modelo interno pode acrescentar campos, mas deve documentar os mapeamentos e preservar termos verbatim.
+12. **ZooBank como registro externo:** associar LSIDs/URLs de publicações e atos nomenclaturais quando existentes; não emitir identificadores que pareçam registros oficiais do ICZN nem substituir o ZooBank.
+13. **Identidade não é competência:** ORCID autenticado pode desambiguar a identidade e ligar obras declaradas/publicadas; não comprova sozinho expertise, credencial ou elegibilidade para votar.
+14. **FAIR com direitos:** metadados e objetos devem ser encontráveis e interoperáveis, mas “FAIR” não significa que todo dado seja aberto; licenças, privacidade e sensibilidade continuam a restringir acesso/reuso.
+15. **Conflito tratado antes do voto:** conflito declarado deve ser avaliado segundo política versionada, com decisão de elegibilidade/recusa e possibilidade de contestação; não presumir que todo conflito invalida automaticamente o voto.
 
 ## Máquina de estados da proposta
 
@@ -76,3 +85,5 @@ Para evitar decisões arbitrárias, definir e versionar antes do piloto:
 - Um artigo anexado a uma contestação abre revisão, mas nenhuma alteração ocorre antes do processo decisório.
 - Uma rodada sem quórum termina como inconclusiva e mantém a opinião vigente.
 - A tela de resultado mostra a política, contagem elegível, votos computados, pesos aplicados e fontes, respeitando a política de privacidade de voto.
+- Um resultado exportado mantém identificador, versão, ligações a fontes e correspondências; valores restritos não aparecem em endpoints públicos.
+- Correspondência automática de nome com baixa confiança não atualiza a opinião vigente nem perde o nome verbatim.

@@ -6,7 +6,8 @@
 |---|---|---|
 | Unidade | Regras de domínio e parsers | Transições inválidas, quórum ausente, pesos congelados, prioridade/nomes sem afirmar validade automática, normalização e licenças. |
 | Integração | PostgreSQL, migrations, jobs | Constraints de voto, auditoria append-only, transação de encerramento, retry/idempotência e rollback. |
-| Contrato | Adaptadores GBIF/SiBBr/Crossref | Fixtures representativas, campos ausentes, paginação, respostas de erro e mudanças de schema. |
+| Contrato | Adaptadores GBIF/SiBBr/Crossref/ZooBank/ORCID | Fixtures representativas, campos ausentes, paginação, respostas de erro, OAuth autorizado e mudanças de schema. |
+| Interoperabilidade | Exportadores DwC/TCS | Validação de schema, round-trip dos identificadores, preservação verbatim/proveniência e comportamento com campos opcionais. |
 | E2E | Fluxos principais no navegador | Proposta → comentários → votação → resultado; artigo contestador; usuário sem permissão; ocorrência com atribuição. |
 | Acessibilidade | Componentes e fluxos | Navegação por teclado, labels, contraste, foco, tabelas e formulários; alvo WCAG 2.2 AA. |
 | Carga | Catálogo, busca e importação | Paginação de ocorrências, hierarquia profunda, lote grande e concorrência de proposals/imports. |
@@ -23,13 +24,16 @@ Testes devem verificar contratos observáveis, não apenas reproduzir a implemen
 - Sanitizar conteúdo renderizado; validar URLs e impedir fetch de endpoints internos; não confiar em nomes/metadata de API externa.
 - Gerenciar segredos fora do repositório; dependabot/alertas de dependência e varredura de secrets no CI.
 - Trilhas auditáveis para mudanças de expertise, peso, política, voto, status, operação de importação e intervenção administrativa.
+- Declarações de conflitos de interesse têm acesso e retenção definidos; o sistema registra a decisão de elegibilidade/recusa, seu responsável e fundamento sem expor dados privados desnecessários.
 - Backups criptografados, restauração testada, acesso limitado e política documentada para dados pessoais.
 
 ## Privacidade e geodados
 
 - Minimização de dados pessoais; perfil público configurável, email privado por padrão e documentação sobre a finalidade da verificação.
 - Não mostrar documentos/correspondências de credenciais; conservar os dados mínimos que sustentam uma decisão e um prazo de retenção aprovado.
-- Respeitar a precisão e restrições da fonte para espécies ameaçadas; capability de ocultar/generalizar localização no produto sem alterar o registro original licenciado.
+- Respeitar a precisão e restrições da fonte para espécies ameaçadas. A generalização deve ser coerente com as boas práticas do GBIF e aplicada a todos os caminhos de saída: UI, API, mapas, cache, logs, downloads e exportação.
+- Separar dados restritos da representação pública generalizada, com autorização explícita; não enfraquecer a generalização já aplicada pela fonte.
+- Tratar status de sensibilidade e resolução espacial como metadados de política, não modificar silenciosamente a coordenada original quando a licença permitir mantê-la.
 - Revisar requisitos legais aplicáveis (incluindo LGPD) com responsável competente antes de beta pública; este plano não é parecer jurídico.
 
 ## Observabilidade
@@ -64,5 +68,7 @@ Alvos preliminares a validar com o piloto:
 - Restauração de backup foi exercitada e documentada.
 - Revisão de segurança/privacidade e licença/atribuição aprovada.
 - Nenhum registro publicado carece de fonte/proveniência conhecida.
+- Amostras de exportação DwC/TCS passam validação de contrato; testes confirmam que dados geográficos restritos não vazam por APIs, cache ou downloads.
+- Fluxo de conflito, recusa e recurso foi exercitado com especialistas e deixa trilha legível/auditável.
 - Especialistas do piloto conseguem completar fluxos-chave e entender limites/estado dos dados.
 - Processo de recurso, contato de suporte, correção de dados e indisponibilidade de fonte está publicado.

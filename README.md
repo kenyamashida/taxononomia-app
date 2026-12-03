@@ -20,6 +20,7 @@ Uma plataforma colaborativa para propor, revisar e documentar decisões taxonôm
 - [Integração de dados GBIF e SiBBr](docs/plano/03-integracao-de-dados.md)
 - [Qualidade, segurança e operação](docs/plano/04-qualidade-seguranca-operacao.md)
 - [Riscos, decisões e referências](docs/plano/05-riscos-decisoes-referencias.md)
+- [Interoperabilidade, governança e melhorias propostas](docs/plano/06-interoperabilidade-governanca.md)
 
 ## Decisões ainda abertas
 

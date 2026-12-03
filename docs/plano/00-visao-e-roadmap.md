@@ -19,6 +19,8 @@ Construir um espaço de colaboração para navegar por táxons, comparar usos ta
 - Perfil de especialista e áreas de atuação; verificação automatizada baseada em sinais documentáveis, com contestação de resultados ambíguos.
 - Votos ponderados por especialidade, com política e pesos congelados e registrados para cada rodada.
 - Importação inicial de usos taxonômicos e registros de ocorrência do GBIF e de conjuntos pertinentes do SiBBr.
+- Intercâmbio alinhado a Darwin Core para ocorrências e ao TDWG Taxon Concept Standard (TCS) para nomes, conceitos, tipos e mapeamentos; identificadores externos e ZooBank são referências, não autoridade local automática.
+- Atribuição explícita de proveniência e qualidade/matching explicável, com revisão humana para correspondências ambíguas.
 - Interface em português, com nomes científicos e fontes originais preservados.
 
 **Fora do MVP**
@@ -71,9 +73,9 @@ As fases são marcos de capacidade, sem estimativas de calendário.
 1. **Descoberta e governança:** revisar o domínio com zoólogos/sistematas, fechar políticas de votação e de identidade, selecionar piloto e limites de dados.
 2. **Fundação:** monólito modular, autenticação, perfil, catálogo e modelo de dados auditável.
 3. **Fluxo colaborativo:** propostas, evidências, comentários, revisão, votação e histórico.
-4. **Dados externos:** importadores GBIF/SiBBr, staging, proveniência, licenças, deduplicação e atualizações reproduzíveis.
-5. **Piloto fechado:** importar recorte escolhido, testar com especialistas, auditar erros de atribuição, critérios de verificação, usabilidade e resultados de votação.
-6. **Beta pública:** publicar apenas após critérios de aceitação, suporte a correções/recursos e operação de backup/restauração.
+4. **Dados externos e interoperabilidade:** importadores GBIF/SiBBr, staging, proveniência, licenças, deduplicação, validação/matching explicáveis e exportação inicial padronizada.
+5. **Piloto fechado:** importar recorte escolhido, testar com especialistas, auditar erros de atribuição, critérios de verificação, conflitos de interesse, privacidade geográfica, usabilidade e resultados de votação.
+6. **Beta pública:** publicar apenas após critérios de aceitação, suporte a correções/recursos, API documentada e operação de backup/restauração.
 
 **Caminho crítico:** domínio e governança → modelo versionado → fluxos e política de votação → importação inicial e atribuição → piloto.
 
@@ -84,4 +86,6 @@ As fases são marcos de capacidade, sem estimativas de calendário.
 - 100% dos registros externos apresentados ao público têm fonte, identificador e metadados de licença/atribuição conhecidos; os não conformes ficam bloqueados ou claramente indisponíveis.
 - Especialistas conseguem identificar em testes a diferença entre nome nomenclatural, conceito taxonômico e observação de ocorrência.
 - Casos sem quórum, com conflito ou sob recurso não produzem mudança silenciosa de status.
+- Usuários conseguem identificar correspondências automatizadas e sua confiança, e diferenciar registros de fontes de opiniões adotadas pela comunidade.
+- Exportações mantêm identificadores, versão da fonte, proveniência e condições de uso; coordenadas protegidas não são expostas por exportação pública.
 - Métricas quantitativas de adoção e latência são definidas com a comunidade piloto, não otimizadas antes de observar uso real.
