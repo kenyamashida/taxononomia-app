@@ -24,6 +24,8 @@
 
 ## Contexto e módulos
 
+Diagramas completos de contexto, componentes e implantação: [docs/diagramas](../diagramas/00-indice.md).
+
 ```text
 Navegador
    |

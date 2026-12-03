@@ -22,6 +22,17 @@ Uma plataforma colaborativa para propor, revisar e documentar decisões taxonôm
 - [Riscos, decisões e referências](docs/plano/05-riscos-decisoes-referencias.md)
 - [Interoperabilidade, governança e melhorias propostas](docs/plano/06-interoperabilidade-governanca.md)
 
+## Diagramas e modelos
+
+Os diagramas Mermaid são renderizados pelo GitHub. O modelo relacional documenta a proposta de schema PostgreSQL; não há banco implantado nem migrations neste repositório ainda.
+
+- [Índice dos diagramas](docs/diagramas/00-indice.md)
+- [Contexto e arquitetura de componentes](docs/diagramas/01-contexto-arquitetura.md)
+- [Modelo relacional (ERD) e regras do schema](docs/diagramas/02-modelo-relacional.md)
+- [Diagrama de classes do domínio](docs/diagramas/03-diagrama-de-classes.md)
+- [Estados e sequência de revisão/votação](docs/diagramas/04-fluxo-de-propostas.md)
+- [Sequência de ingestão e implantação](docs/diagramas/05-ingestao-e-implantacao.md)
+
 ## Decisões ainda abertas
 
 Antes de uma beta pública, a comunidade piloto deverá definir a fórmula de ponderação e o quórum, a política de voto público/oculto, critérios para verificar especialistas, o recorte inicial de conjuntos e a licença deste projeto.
